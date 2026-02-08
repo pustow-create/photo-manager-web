@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер фотографий</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1><i class="fas fa-images"></i> Менеджер фотографий</h1>
+            <p class="subtitle">Веб-версия с комментариями и плиточным расположением</p>
+        </header>
+
+        <!-- Панель инструментов -->
+        <div class="toolbar">
+            <button id="addPhotosBtn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Добавить фото
+            </button>
+            <button id="exportBtn" class="btn btn-success">
+                <i class="fas fa-download"></i> Экспорт в CSV
+            </button>
+            <button id="clearAllBtn" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Очистить все
+            </button>
+            <div class="counter">
+                <span id="photoCount">0</span> фотографий
+            </div>
+        </div>
+
+        <!-- Область для перетаскивания -->
+        <div class="drop-area" id="dropArea">
+            <div class="drop-content">
+                <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                <h3>Перетащите фотографии сюда</h3>
+                <p>Или нажмите для выбора файлов</p>
+                <p class="hint">Можно выбрать несколько файлов</p>
+            </div>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+        </div>
+
+        <!-- ПЛИТОЧНОЕ РАСПОЛОЖЕНИЕ -->
+        <div class="photos-grid" id="photosGrid">
+            <!-- Фотографии будут добавляться сюда -->
+        </div>
+
+        <!-- Шаблон карточки фото -->
+        <template id="photoTemplate">
+            <div class="photo-card">
+                <div class="photo-header">
+                    <h3 class="photo-title"></h3>
+                    <button class="btn-delete-photo" title="Удалить фотографию">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="main-photo-container">
+                    <img class="main-photo" src="" alt="">
+                    <div class="photo-overlay">
+                        <button class="btn-change-photo" title="Заменить фото">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- УВЕЛИЧЕННОЕ ПОЛЕ ОПИСАНИЯ -->
+                <div class="description">
+                    <textarea placeholder="Введите описание фотографии..." rows="4"></textarea>
+                </div>
+                
+                <div class="comments-section">
+                    <h4><i class="fas fa-comment-alt"></i> Фотографии в комментариях</h4>
+                    <div class="comments-drop-area">
+                        <i class="fas fa-plus"></i>
+                        <span>Перетащите сюда фото или кликните</span>
+                        <input type="file" class="comment-file-input" accept="image/*" multiple>
+                    </div>
+                    <div class="comments-grid">
+                        <!-- Комментарии-фотографии будут здесь -->
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Шаблон комментария -->
+        <template id="commentTemplate">
+            <div class="comment-item">
+                <div class="comment-thumbnail">
+                    <img src="" alt="">
+                </div>
+                <div class="comment-info">
+                    <span class="comment-filename"></span>
+                    <button class="btn-delete-comment" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Статус бар -->
+        <div class="status-bar">
+            <div id="statusMessage">Готово. Перетащите фотографии или используйте кнопку "Добавить фото"</div>
+        </div>
+
+        <!-- Модальное окно подтверждения -->
+        <div id="confirmModal" class="modal">
+            <div class="modal-content">
+                <h3>Подтверждение</h3>
+                <p id="confirmMessage"></p>
+                <div class="modal-buttons">
+                    <button id="confirmCancel" class="btn btn-secondary">Отмена</button>
+                    <button id="confirmOk" class="btn btn-danger">ОК</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
